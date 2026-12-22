@@ -5,8 +5,6 @@ Monorepo for the official website of **Vindhyaswori Adarsha Boarding School** (P
 ## Repository Structure
 
 ```text
-.
-├── vindhyaswori-school/   # Original static HTML/CSS design reference (untouched)
 ├── backend/               # Django + Django REST Framework API & Admin (managed with uv)
 ├── frontend/              # Next.js App Router + TypeScript frontend (managed with bun)
 └── README.md
