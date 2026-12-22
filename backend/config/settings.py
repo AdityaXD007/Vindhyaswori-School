@@ -60,6 +60,12 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "apps.accounts",
+    "apps.core",
+    "apps.academics",
+    "apps.publications",
+    "apps.people",
+    "apps.gallery",
+    "apps.inquiries",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
