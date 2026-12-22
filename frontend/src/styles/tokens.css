@@ -1,0 +1,38 @@
+:root {
+  /* Heritage school palette — enriched editorial depth */
+  --navy: #123b65;
+  --navy-deep: #0b233d;
+  --navy-dark: #081a2e;
+  --blue: #1e5288;
+  --gold: #f4b942;
+  --gold-deep: #d9951a;
+  --gold-soft: #fdf3dc;
+  --gold-ink: #664204;
+
+  /* Warm editorial neutrals */
+  --ink: #1b2733;
+  --muted: #52606e;
+  --ivory: #f8f6f1;
+  --light: #f3f5f8;
+  --white: #ffffff;
+  --border: #e3dfd6;
+  --border-cool: #dce3ec;
+
+  /* Subtle architectural elevation */
+  --shadow: 0 12px 32px rgba(11, 35, 61, 0.08);
+  --shadow-sm: 0 4px 14px rgba(11, 35, 61, 0.06);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Typography */
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair-display), "Playfair Display", Georgia, serif;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: 1rem;
+  --z-header: 50;
+  --z-back-top: 40;
+  --z-modal: 100;
+}
