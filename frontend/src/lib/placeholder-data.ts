@@ -1,14 +1,20 @@
 import type {
+  AcademicLevel,
+  CalendarEventItem,
+  ExtracurricularActivity,
+  Facility,
+  GalleryAlbum,
   GalleryPhoto,
   NewsEventItem,
   NoticeItem,
   SiteBundle,
+  StaffMember,
 } from "./types";
 
 /**
  * Local placeholder data shaped identically to the Django DRF API responses.
- * No invented school facts — all unverified details are clearly marked in [BRACKETS].
- * Replaced by live API fetches in Phase 4.
+ * Used as a graceful fallback when the Django API is unreachable during build or preview.
+ * No invented school facts — unverified details are clearly marked in [BRACKETS].
  */
 export const placeholderSiteBundle: SiteBundle = {
   settings: {
@@ -80,11 +86,33 @@ export const placeholderSiteBundle: SiteBundle = {
       eyebrow: "A place to grow",
       title: "Welcome to Vindhyaswori Adarsha Boarding School",
       body:
-        "Welcome to our school community in Pokhara, Kaski, Nepal. We believe education is a journey of discovery that nurtures knowledge, confidence, discipline, and compassion.\n\n[REPLACE WITH VERIFIED SCHOOL INTRODUCTION AND ESTABLISHMENT YEAR (BS & AD) FROM SCHOOL ADMINISTRATION.]",
+        "Welcome to our school community in Mohariyatole, Pokhara-1, Kaski. Guided by our motto — Quality Education, Discipline & Wisdom — we aim to nurture knowledge, confidence, and character in every learner.\n\n[REPLACE WITH VERIFIED SCHOOL INTRODUCTION AND ESTABLISHMENT YEAR (BS & AD) FROM SCHOOL ADMINISTRATION.]",
       image: "/images/banners/campus-courtyard-banner.jpg",
       image_alt: "Vindhyaswori Adarsha Boarding School building and students in courtyard",
       attribution: "",
       display_order: 1,
+    },
+    about_intro: {
+      section_key: "about_intro",
+      eyebrow: "Introduction",
+      title: "A Community for Learning and Growth",
+      body:
+        "Vindhyaswori Adarsha Boarding School is located in Mohariyatole, Pokhara-1, Kaski, Nepal.\n\n[REPLACE WITH VERIFIED INSTITUTIONAL INTRODUCTION, AFFILIATION, AND OVERVIEW SUPPLIED BY SCHOOL ADMINISTRATION.]",
+      image: "/images/banners/campus-courtyard-banner.jpg",
+      image_alt: "Vindhyaswori Adarsha Boarding School campus",
+      attribution: "",
+      display_order: 2,
+    },
+    about_history: {
+      section_key: "about_history",
+      eyebrow: "Our Journey",
+      title: "Our History",
+      body:
+        "[ADD VERIFIED SCHOOL HISTORY — founding year (BS & AD), founders, key milestones, and development over the years.]",
+      image: null,
+      image_alt: "",
+      attribution: "",
+      display_order: 3,
     },
     about_vision: {
       section_key: "about_vision",
@@ -94,7 +122,7 @@ export const placeholderSiteBundle: SiteBundle = {
       image: null,
       image_alt: "",
       attribution: "",
-      display_order: 2,
+      display_order: 4,
     },
     about_mission: {
       section_key: "about_mission",
@@ -104,7 +132,7 @@ export const placeholderSiteBundle: SiteBundle = {
       image: null,
       image_alt: "",
       attribution: "",
-      display_order: 3,
+      display_order: 5,
     },
     about_values: {
       section_key: "about_values",
@@ -114,10 +142,162 @@ export const placeholderSiteBundle: SiteBundle = {
       image: null,
       image_alt: "",
       attribution: "",
-      display_order: 4,
+      display_order: 6,
+    },
+    about_principal_message: {
+      section_key: "about_principal_message",
+      eyebrow: "Leadership",
+      title: "Principal's Message",
+      body:
+        "Education is more than academic achievement — it is about helping young people grow into thoughtful, disciplined, and compassionate citizens.\n\n[REPLACE WITH THE APPROVED MESSAGE AND PORTRAIT PHOTOGRAPH FROM THE PRINCIPAL.]",
+      image: "/images/gallery/classroom-learning-preview.jpg",
+      image_alt: "[REPLACE WITH PRINCIPAL PORTRAIT PHOTOGRAPH]",
+      attribution: "[PRINCIPAL NAME], Principal",
+      display_order: 7,
+    },
+    academics_intro: {
+      section_key: "academics_intro",
+      eyebrow: "Curriculum",
+      title: "Structured Learning at Every Stage",
+      body:
+        "[CONFIRM OFFICIAL CURRICULUM FRAMEWORK, MEDIUM OF INSTRUCTION, AND GRADES CURRENTLY OFFERED WITH THE SCHOOL OFFICE.]",
+      image: null,
+      image_alt: "",
+      attribution: "",
+      display_order: 8,
+    },
+    admissions_process: {
+      section_key: "admissions_process",
+      eyebrow: "How to Apply",
+      title: "Admission Process",
+      body:
+        "1. Submit an online admission enquiry or visit the school office in Mohariyatole, Pokhara-1.\n\n2. Confirm grade availability, fee structure, and assessment/interaction schedule with the admissions desk.\n\n3. Submit the completed admission form and required documents before the published deadline. [CONFIRM OFFICIAL DATES WITH SCHOOL]",
+      image: null,
+      image_alt: "",
+      attribution: "",
+      display_order: 9,
+    },
+    admissions_requirements: {
+      section_key: "admissions_requirements",
+      eyebrow: "Eligibility & Documents",
+      title: "Required Documents",
+      body:
+        "• Birth registration certificate copy\n• Previous school transfer certificate & mark sheet (for transfer students)\n• Recent passport-size photographs of student and parents/guardians\n• [CONFIRM ANY ADDITIONAL GRADE-SPECIFIC REQUIREMENTS WITH THE SCHOOL OFFICE]",
+      image: null,
+      image_alt: "",
+      attribution: "",
+      display_order: 10,
     },
   },
 };
+
+export const placeholderAcademicLevels: AcademicLevel[] = [
+  {
+    id: 1,
+    name: "Primary Level",
+    slug: "primary-level",
+    grade_range: "[CONFIRM GRADES, e.g. Nursery – Grade 5]",
+    summary: "Building strong foundations in literacy, numeracy, curiosity, and joyful social learning.",
+    curriculum_details: "[CONFIRM OFFICIAL SUBJECTS AND TEACHING APPROACH WITH SCHOOL OFFICE]",
+    image: "/images/gallery/classroom-learning-preview.jpg",
+    image_alt: "Primary level learning preview",
+    display_order: 1,
+  },
+  {
+    id: 2,
+    name: "Basic Level",
+    slug: "basic-level",
+    grade_range: "[CONFIRM GRADES, e.g. Grades 6 – 8]",
+    summary: "Developing analytical thinking, practical laboratory skills, and confident communication.",
+    curriculum_details: "[CONFIRM OFFICIAL SUBJECTS AND ASSESSMENT STRUCTURE WITH SCHOOL OFFICE]",
+    image: "/images/gallery/library-science-preview.jpg",
+    image_alt: "Basic level library and science preview",
+    display_order: 2,
+  },
+  {
+    id: 3,
+    name: "Secondary Level",
+    slug: "secondary-level",
+    grade_range: "[CONFIRM GRADES, e.g. Grades 9 – 10 (SEE)]",
+    summary: "Strengthening academic depth, exam readiness, and responsible citizenship.",
+    curriculum_details: "[CONFIRM SEE PREPARATION AND WHETHER GRADES 11–12 ARE CURRENTLY OFFERED]",
+    image: "/images/banners/campus-courtyard-banner.jpg",
+    image_alt: "Secondary level students on campus",
+    display_order: 3,
+  },
+];
+
+export const placeholderActivities: ExtracurricularActivity[] = [
+  {
+    id: 1,
+    title: "Sports & Athletics",
+    category: "sports",
+    category_label: "Sports & Athletics",
+    description: "Basketball, football, athletics, and inter-house tournaments encouraging teamwork and fitness. [CONFIRM LIST]",
+    image: "/images/banners/campus-grounds-buses.jpg",
+    image_alt: "School basketball court and grounds",
+    display_order: 1,
+  },
+  {
+    id: 2,
+    title: "Arts, Music & Cultural Programmes",
+    category: "arts",
+    category_label: "Arts, Music & Culture",
+    description: "Dance, music, drawing, and cultural celebrations showcasing Nepali heritage and student creativity. [CONFIRM LIST]",
+    image: "/images/banners/school-banner.jpg",
+    image_alt: "Cultural programmes at school",
+    display_order: 2,
+  },
+  {
+    id: 3,
+    title: "Academic & Science Clubs",
+    category: "clubs",
+    category_label: "Academic & Science Clubs",
+    description: "Quiz contests, debate, spelling, and hands-on science exhibitions. [CONFIRM LIST]",
+    image: "/images/gallery/library-science-preview.jpg",
+    image_alt: "Science and reading club preview",
+    display_order: 3,
+  },
+];
+
+export const placeholderFacilities: Facility[] = [
+  {
+    id: 1,
+    title: "Library & Reading Room",
+    slug: "library",
+    description: "A quiet space for textbooks, reference materials, and independent reading. [CONFIRM DETAILS]",
+    image: "/images/gallery/library-science-preview.jpg",
+    image_alt: "School library preview",
+    display_order: 1,
+  },
+  {
+    id: 2,
+    title: "Classrooms & Learning Spaces",
+    slug: "classrooms",
+    description: "Well-ventilated classrooms designed for interactive instruction and student engagement. [CONFIRM DETAILS]",
+    image: "/images/gallery/classroom-learning-preview.jpg",
+    image_alt: "Classroom preview",
+    display_order: 2,
+  },
+  {
+    id: 3,
+    title: "Sports Ground & Basketball Court",
+    slug: "sports-ground",
+    description: "On-campus courtyard and basketball court for daily physical education and inter-house sports.",
+    image: "/images/banners/campus-courtyard-banner.jpg",
+    image_alt: "School courtyard and basketball hoop",
+    display_order: 3,
+  },
+  {
+    id: 4,
+    title: "School Transportation",
+    slug: "transportation",
+    description: "Dedicated school buses serving routes across Pokhara. [CONFIRM ROUTES WITH SCHOOL OFFICE]",
+    image: "/images/banners/campus-grounds-buses.jpg",
+    image_alt: "Vindhyaswori Adarsha Boarding School buses",
+    display_order: 4,
+  },
+];
 
 export const placeholderNotices: NoticeItem[] = [
   {
@@ -127,6 +307,7 @@ export const placeholderNotices: NoticeItem[] = [
     category: "general",
     category_label: "General",
     summary: "Placeholder notice — replace with official announcement and PDF/image attachments.",
+    body: "[REPLACE WITH OFFICIAL NOTICE TEXT, CLASS TIMINGS, AND INSTRUCTIONS FROM THE SCHOOL OFFICE.]",
     published_date: {
       ad: "2026-04-14",
       ad_formatted: "Apr 14, 2026",
@@ -134,7 +315,8 @@ export const placeholderNotices: NoticeItem[] = [
       bs_formatted: "2083 Baisakh 1",
     },
     is_pinned: true,
-    attachment_count: 1,
+    attachment_count: 0,
+    attachments: [],
   },
   {
     id: 2,
@@ -143,6 +325,7 @@ export const placeholderNotices: NoticeItem[] = [
     category: "examination",
     category_label: "Examination",
     summary: "Confirm official examination dates and routine PDF with the school administration.",
+    body: "[REPLACE WITH OFFICIAL EXAMINATION ROUTINE AND GUIDELINES.]",
     published_date: {
       ad: "2026-06-02",
       ad_formatted: "Jun 2, 2026",
@@ -150,7 +333,8 @@ export const placeholderNotices: NoticeItem[] = [
       bs_formatted: "2083 Jestha 19",
     },
     is_pinned: false,
-    attachment_count: 1,
+    attachment_count: 0,
+    attachments: [],
   },
   {
     id: 3,
@@ -159,6 +343,7 @@ export const placeholderNotices: NoticeItem[] = [
     category: "admission",
     category_label: "Admission",
     summary: "Contact the school office for verified eligibility, grades offered, and dates.",
+    body: "[REPLACE WITH OFFICIAL ADMISSION ANNOUNCEMENT.]",
     published_date: {
       ad: "2026-03-20",
       ad_formatted: "Mar 20, 2026",
@@ -167,6 +352,7 @@ export const placeholderNotices: NoticeItem[] = [
     },
     is_pinned: false,
     attachment_count: 0,
+    attachments: [],
   },
 ];
 
@@ -178,7 +364,7 @@ export const placeholderEvents: NewsEventItem[] = [
     kind: "event",
     kind_label: "Event",
     summary: "A placeholder listing highlighting student creativity and participation. Confirm official date.",
-    body: "[REPLACE WITH OFFICIAL EVENT DETAILS]",
+    body: "[REPLACE WITH OFFICIAL EVENT DETAILS, SCHEDULE, AND PARTICIPANT INFORMATION.]",
     cover_image: "/images/banners/campus-grounds-buses.jpg",
     cover_image_alt: "Vindhyaswori Adarsha Boarding School campus grounds and courtyard",
     event_date: {
@@ -188,17 +374,17 @@ export const placeholderEvents: NewsEventItem[] = [
       bs_formatted: "2083 Baisakh 18",
     },
     end_date: null,
-    location: "[SCHOOL CAMPUS, POKHARA]",
+    location: "Mohariyatole, Pokhara-1",
     is_featured: true,
   },
   {
     id: 2,
-    title: "[SAMPLE EVENT] Science & Creativity Exhibition",
+    title: "[SAMPLE NEWS] Science & Creativity Exhibition",
     slug: "science-exhibition-placeholder",
-    kind: "event",
-    kind_label: "Event",
+    kind: "news",
+    kind_label: "News",
     summary: "Encouraging hands-on inquiry and student projects. Replace with official schedule.",
-    body: "[REPLACE WITH OFFICIAL EVENT DETAILS]",
+    body: "[REPLACE WITH OFFICIAL NEWS REPORT OR EVENT DETAILS.]",
     cover_image: "/images/gallery/library-science-preview.jpg",
     cover_image_alt: "Library and science learning preview photograph",
     event_date: {
@@ -208,7 +394,7 @@ export const placeholderEvents: NewsEventItem[] = [
       bs_formatted: "2083 Jestha 1",
     },
     end_date: null,
-    location: "[SCHOOL CAMPUS, POKHARA]",
+    location: "Mohariyatole, Pokhara-1",
     is_featured: true,
   },
   {
@@ -218,7 +404,7 @@ export const placeholderEvents: NewsEventItem[] = [
     kind: "event",
     kind_label: "Event",
     summary: "Celebrating teamwork, fitness, and school spirit. Confirm official date with office.",
-    body: "[REPLACE WITH OFFICIAL EVENT DETAILS]",
+    body: "[REPLACE WITH OFFICIAL EVENT DETAILS.]",
     cover_image: "/images/banners/school-banner.jpg",
     cover_image_alt: "Vindhyaswori Adarsha Boarding School assembly and campus activities",
     event_date: {
@@ -228,8 +414,126 @@ export const placeholderEvents: NewsEventItem[] = [
       bs_formatted: "2083 Jestha 27",
     },
     end_date: null,
-    location: "[SCHOOL CAMPUS, POKHARA]",
+    location: "Mohariyatole, Pokhara-1",
     is_featured: true,
+  },
+];
+
+export const placeholderCalendarEvents: CalendarEventItem[] = [
+  {
+    id: 1,
+    title: "[SAMPLE] New Academic Session Begins",
+    event_type: "academic",
+    event_type_label: "Academic",
+    start_date: {
+      ad: "2026-04-14",
+      ad_formatted: "Apr 14, 2026",
+      bs: "2083-01-01",
+      bs_formatted: "2083 Baisakh 1",
+    },
+    end_date: null,
+    description: "Placeholder calendar entry — confirm official dates with the school office.",
+  },
+  {
+    id: 2,
+    title: "[SAMPLE] Parent–Teacher Interaction",
+    event_type: "meeting",
+    event_type_label: "Parent / Staff Meeting",
+    start_date: {
+      ad: "2026-05-08",
+      ad_formatted: "May 8, 2026",
+      bs: "2083-01-25",
+      bs_formatted: "2083 Baisakh 25",
+    },
+    end_date: null,
+    description: "Placeholder calendar entry — replace with confirmed school schedule.",
+  },
+  {
+    id: 3,
+    title: "[SAMPLE] First Terminal Examination",
+    event_type: "exam",
+    event_type_label: "Examination",
+    start_date: {
+      ad: "2026-06-14",
+      ad_formatted: "Jun 14, 2026",
+      bs: "2083-02-31",
+      bs_formatted: "2083 Jestha 31",
+    },
+    end_date: {
+      ad: "2026-06-22",
+      ad_formatted: "Jun 22, 2026",
+      bs: "2083-03-08",
+      bs_formatted: "2083 Ashadh 8",
+    },
+    description: "Placeholder exam window — confirm official routine via the Notice Board.",
+  },
+];
+
+export const placeholderStaff: StaffMember[] = [
+  {
+    id: 1,
+    full_name: "[PRINCIPAL NAME]",
+    role_title: "Principal",
+    group: "leadership",
+    group_label: "Leadership",
+    department: "School Leadership",
+    qualification: "[QUALIFICATION]",
+    photo: null,
+    photo_alt: "",
+    bio: "[REPLACE WITH PRINCIPAL PROFILE]",
+    display_order: 1,
+  },
+  {
+    id: 2,
+    full_name: "[CHAIRPERSON NAME]",
+    role_title: "Chairperson",
+    group: "management_committee",
+    group_label: "Management Committee",
+    department: "Management Committee",
+    qualification: "",
+    photo: null,
+    photo_alt: "",
+    bio: "[REPLACE WITH MANAGEMENT COMMITTEE MEMBER DETAILS]",
+    display_order: 1,
+  },
+  {
+    id: 3,
+    full_name: "[COMMITTEE MEMBER NAME]",
+    role_title: "Member",
+    group: "management_committee",
+    group_label: "Management Committee",
+    department: "Management Committee",
+    qualification: "",
+    photo: null,
+    photo_alt: "",
+    bio: "",
+    display_order: 2,
+  },
+  {
+    id: 4,
+    full_name: "[SENIOR FACULTY NAME]",
+    role_title: "Subject Teacher",
+    group: "faculty",
+    group_label: "Teaching Faculty",
+    department: "[DEPARTMENT / SUBJECT]",
+    qualification: "[QUALIFICATION]",
+    photo: null,
+    photo_alt: "",
+    bio: "",
+    display_order: 1,
+  },
+  {
+    id: 5,
+    full_name: "[OFFICE ADMINISTRATOR NAME]",
+    role_title: "Administrative Officer",
+    group: "administration",
+    group_label: "Administrative Staff",
+    department: "Administration",
+    qualification: "",
+    photo: null,
+    photo_alt: "",
+    bio: "",
+    display_order: 1,
   },
 ];
 
@@ -261,5 +565,55 @@ export const placeholderGalleryPhotos: GalleryPhoto[] = [
     alt_text: "Library and science learning preview photograph",
     caption: "[PREVIEW PHOTO] Library & Science Space",
     display_order: 4,
+  },
+];
+
+export const placeholderGalleryAlbums: GalleryAlbum[] = [
+  {
+    id: 1,
+    title: "Campus & Morning Assembly",
+    slug: "campus-morning-assembly",
+    category: "campus",
+    category_label: "Campus",
+    description: "Photographs of Vindhyaswori Adarsha Boarding School campus, courtyard, and morning assembly in Mohariyatole, Pokhara-1.",
+    cover_image: "/images/banners/school-banner.jpg",
+    cover_image_alt: "Campus and morning assembly",
+    event_date: {
+      ad: "2026-04-14",
+      ad_formatted: "Apr 14, 2026",
+      bs: "2083-01-01",
+      bs_formatted: "2083 Baisakh 1",
+    },
+    photo_count: 3,
+    display_order: 1,
+    photos: placeholderGalleryPhotos.slice(0, 3),
+  },
+  {
+    id: 2,
+    title: "[SAMPLE ALBUM] Learning Spaces & Activities",
+    slug: "learning-spaces-preview",
+    category: "learning",
+    category_label: "Learning",
+    description: "Replace with approved photographs of classrooms, library, and student activities.",
+    cover_image: "/images/gallery/library-science-preview.jpg",
+    cover_image_alt: "Library and classroom preview",
+    event_date: {
+      ad: "2026-05-01",
+      ad_formatted: "May 1, 2026",
+      bs: "2083-01-18",
+      bs_formatted: "2083 Baisakh 18",
+    },
+    photo_count: 2,
+    display_order: 2,
+    photos: [
+      placeholderGalleryPhotos[3],
+      {
+        id: 5,
+        image: "/images/gallery/classroom-learning-preview.jpg",
+        alt_text: "Classroom learning preview photograph",
+        caption: "[PREVIEW PHOTO] Classroom Learning",
+        display_order: 2,
+      },
+    ],
   },
 ];

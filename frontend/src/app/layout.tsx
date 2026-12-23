@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { TopBar } from "@/components/layout/TopBar";
 import { en } from "@/i18n/en";
-import { placeholderSiteBundle } from "@/lib/placeholder-data";
+import { getSiteBundle } from "@/lib/api";
 
 import "./globals.css";
 
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
     "Official website of Vindhyaswori Adarsha Boarding School, Pokhara, Kaski, Nepal.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  const { settings } = placeholderSiteBundle;
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { settings } = await getSiteBundle();
 
   return (
     <html

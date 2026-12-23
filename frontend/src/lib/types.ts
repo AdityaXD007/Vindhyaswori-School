@@ -54,6 +54,39 @@ export interface SiteBundle {
   page_contents: Record<string, PageContent>;
 }
 
+export interface AcademicLevel {
+  id: number;
+  name: string;
+  slug: string;
+  grade_range: string;
+  summary: string;
+  curriculum_details: string;
+  image: string | null;
+  image_alt: string;
+  display_order: number;
+}
+
+export interface ExtracurricularActivity {
+  id: number;
+  title: string;
+  category: string;
+  category_label: string;
+  description: string;
+  image: string | null;
+  image_alt: string;
+  display_order: number;
+}
+
+export interface Facility {
+  id: number;
+  title: string;
+  slug: string;
+  description: string;
+  image: string | null;
+  image_alt: string;
+  display_order: number;
+}
+
 export interface NoticeAttachment {
   id: number;
   title: string;
@@ -76,6 +109,13 @@ export interface NoticeItem {
   attachments?: NoticeAttachment[];
 }
 
+export interface PaginatedResponse<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
+
 export interface NewsEventItem {
   id: number;
   title: string;
@@ -90,6 +130,30 @@ export interface NewsEventItem {
   end_date: DualDate | null;
   location: string;
   is_featured: boolean;
+}
+
+export interface CalendarEventItem {
+  id: number;
+  title: string;
+  event_type: "academic" | "exam" | "holiday" | "eca" | "meeting";
+  event_type_label: string;
+  start_date: DualDate;
+  end_date: DualDate | null;
+  description: string;
+}
+
+export interface StaffMember {
+  id: number;
+  full_name: string;
+  role_title: string;
+  group: "leadership" | "management_committee" | "faculty" | "administration";
+  group_label: string;
+  department: string;
+  qualification: string;
+  photo: string | null;
+  photo_alt: string;
+  bio: string;
+  display_order: number;
 }
 
 export interface GalleryPhoto {

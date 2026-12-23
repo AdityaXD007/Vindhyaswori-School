@@ -7,14 +7,28 @@ import { NoticeRow } from "@/components/ui/NoticeRow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { en } from "@/i18n/en";
 import {
-  placeholderEvents,
-  placeholderGalleryPhotos,
-  placeholderNotices,
-  placeholderSiteBundle,
-} from "@/lib/placeholder-data";
+  getGalleryAlbums,
+  getNewsEvents,
+  getNotices,
+  getSiteBundle,
+} from "@/lib/api";
+import { placeholderGalleryPhotos } from "@/lib/placeholder-data";
 
-export default function HomePage() {
-  const { settings, hero_slides: slides, page_contents: sections } = placeholderSiteBundle;
+export default async function HomePage() {
+  const [bundle, noticesData, eventsData, albums] = await Promise.all([
+    getSiteBundle(),
+    getNotices(),
+    getNewsEvents({ featured: true }),
+    getGalleryAlbums(),
+  ]);
+
+  const { settings, hero_slides: slides, page_contents: sections } = bundle;
+  const notices = noticesData.results.slice(0, 4);
+  const events = eventsData.results.slice(0, 3);
+  const galleryPhotos = albums.flatMap((a) => a.photos ?? []).slice(0, 4);
+  const displayGallery =
+    galleryPhotos.length > 0 ? galleryPhotos : placeholderGalleryPhotos;
+
   const intro = sections.home_intro;
   const pillars = [sections.about_vision, sections.about_mission, sections.about_values].filter(
     Boolean
@@ -126,7 +140,7 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="notice-ledger">
-              {placeholderNotices.map((notice) => (
+              {notices.map((notice) => (
                 <NoticeRow key={notice.id} notice={notice} />
               ))}
             </div>
@@ -139,7 +153,7 @@ export default function HomePage() {
               title={en.home.eventsTitle}
             />
             <div className="events-timeline">
-              {placeholderEvents.map((event) => (
+              {events.map((event) => (
                 <article className="timeline-event" key={event.id}>
                   <span className="timeline-date">
                     {event.event_date.bs_formatted} BS · {event.event_date.ad_formatted}
@@ -177,7 +191,7 @@ export default function HomePage() {
               {en.home.viewAllGallery}
             </Link>
           </div>
-          <GalleryGrid photos={placeholderGalleryPhotos} />
+          <GalleryGrid photos={displayGallery} />
         </div>
       </section>
 
